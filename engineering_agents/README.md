@@ -23,7 +23,7 @@ crewai install
 ### Customizing
 
 **Add your** `DEEPAI_API_KEY` and `GEMINI_API_KEY` **into the** `.env` **file**
-**Add your** `SERPER_API_KEY` **into the** `.env` **file if you want to user SERPER web search tool**
+**and ** `SERPER_API_KEY` **if you want to user SERPER web search tool**
 
 - Modify `src/researcher/config/agents.yaml` to define your agents
 - Modify `src/researcher/config/tasks.yaml` to define your tasks
