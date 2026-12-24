@@ -10,8 +10,18 @@ from engineering_agents.crew import EngineeringTeam
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 requirements = """
-A simple login with username and password, and a simple dashboard with a welcome message.
-There should be regex validation for the username and password fields, and the dashboard should display the current date and time.
+A simple login screen for a web application.
+The screen should have a username field, a password field and a Login button.
+The system should check that the username is not empty, is 3 to 20 characters long,
+ and contains only letters, numbers and underscores.
+The system should check the password against this regex:
+ ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$
+ (at least 8 characters, with one lowercase letter, one uppercase letter, one number and one special character).
+The password should be hidden while the user types.
+The system should check the username and password only when the user clicks the Login button.
+If a check fails, the system should show a clear error message at the bottom of the screen.
+If both checks pass, the system should show the message "Login successful" at the bottom of the screen.
+The system does not need a database, user registration, password reset or session handling.
 """
 
 

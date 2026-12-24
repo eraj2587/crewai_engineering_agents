@@ -32,6 +32,12 @@ local_llm = LLM(
     base_url="http://localhost:11434/v1"
 )
 
+openrouter_llm = LLM(
+    model="openrouter/openrouter/free",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.environ["OPENROUTER_API_KEY"],
+)
+
 @CrewBase
 class EngineeringTeam():
     """EngineeringTeam crew"""
@@ -44,8 +50,8 @@ class EngineeringTeam():
         return Agent(
             config=self.agents_config['engineering_lead'],
             verbose=True,
-            #mcps=["https://mcp.context7.com/mcp"],
-            llm=local_llm
+            mcps=["https://mcp.context7.com/mcp"],
+            llm=openrouter_llm
         )
 
     @agent
@@ -54,7 +60,7 @@ class EngineeringTeam():
             config=self.agents_config['backend_engineer'],
             verbose=True,
             tools=sandbox_tools,
-            llm=local_llm
+            llm=openrouter_llm
         )
     
     @agent
@@ -63,8 +69,8 @@ class EngineeringTeam():
             config=self.agents_config['frontend_engineer'],
             verbose=True,
             tools=sandbox_tools,
-            #mcps=["https://mcp.context7.com/mcp"],
-            llm=local_llm
+            mcps=["https://mcp.context7.com/mcp"],
+            llm=openrouter_llm
         )
     
     @agent
@@ -73,7 +79,7 @@ class EngineeringTeam():
             config=self.agents_config['test_engineer'],
             verbose=True,
             tools=sandbox_tools,
-            llm=local_llm
+            llm=openrouter_llm
         )
 
     @task
