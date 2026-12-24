@@ -32,11 +32,16 @@ crewai install
 ### gemini specific configurations
 
 Add google genai package via command 
-
+```sh
 uv add "crewai[google-genai]"
+```
 #for mcp tool binding
+
+```sh
 uv run python -c "import crewai; print(crewai.__version__, crewai.__file__)"
 uv run python -c "import crewai.mcp.tool_resolver; print('OK')"
+```
+
 Add below code to crew.py file to initialize gemini LLM
 
 ```python
@@ -56,6 +61,17 @@ Add below code to crew.py file to initialize gemini LLM
     gemini_llm_3_1_flash_lite = LLM(
         model="gemini/gemini-3.1-flash-lite",  # Note the 'gemini/' prefix
         temperature=0.7,
+    )
+
+    local_llm = LLM(
+    model="ollama/qwen3:8b",  # Must match a model shown in `ollama list`
+    base_url="http://localhost:11434/v1"
+)
+
+    openrouter_llm = LLM(
+        model="openrouter/openrouter/free",
+        base_url="https://openrouter.ai/api/v1",
+        api_key=os.environ["OPENROUTER_API_KEY"],
     )
     #....
     #use above llm object while initializing Agent
