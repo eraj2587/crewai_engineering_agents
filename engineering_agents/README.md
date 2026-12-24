@@ -22,7 +22,8 @@ crewai install
 
 ### Customizing
 
-**Add your** `OPENAI_API_KEY` **into the** `.env` **file**
+**Add your** `DEEPAI_API_KEY` and `GEMINI_API_KEY` **into the** `.env` **file**
+**Add your** `SERPER_API_KEY` **into the** `.env` **file if you want to user SERPER web search tool**
 
 - Modify `src/researcher/config/agents.yaml` to define your agents
 - Modify `src/researcher/config/tasks.yaml` to define your tasks
@@ -64,7 +65,7 @@ Add below code to crew.py file to initialize gemini LLM
     )
 
     local_llm = LLM(
-    model="ollama/qwen3:8b",  # Must match a model shown in `ollama list`
+    model="ollama/qwen3:8b",  # Must match a model shown in `ollama list` install it first ollama pull qwen3:8b
     base_url="http://localhost:11434/v1"
 )
 
