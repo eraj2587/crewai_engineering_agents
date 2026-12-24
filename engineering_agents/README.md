@@ -1,6 +1,6 @@
-# Researcher Crew
+# Engineering Agents Crew
 
-Welcome to the Researcher Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Welcome to the Engineering Agents Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
 
 ## Installation
 
@@ -25,10 +25,10 @@ crewai install
 **Add your** `DEEPAI_API_KEY` and `GEMINI_API_KEY` **into the** `.env` **file**
 **and ** `SERPER_API_KEY` **if you want to user SERPER web search tool**
 
-- Modify `src/researcher/config/agents.yaml` to define your agents
-- Modify `src/researcher/config/tasks.yaml` to define your tasks
-- Modify `src/researcher/crew.py` to add your own logic, tools and specific args
-- Modify `src/researcher/main.py` to add custom inputs for your agents and tasks
+- Modify `src/engineering_agents/config/agents.yaml` to define your agents
+- Modify `src/engineering_agents/config/tasks.yaml` to define your tasks
+- Modify `src/engineering_agents/crew.py` to add your own logic, tools and specific args
+- Modify `src/engineering_agents/main.py` to add custom inputs for your agents and tasks
 
 ### gemini specific configurations
 
@@ -91,17 +91,17 @@ $ crewai traces enable
 $ crewai run
 ```
 
-This command initializes the researcher Crew, assembling the agents and assigning them tasks as defined in your configuration.
+This command initializes the engineering_agents Crew, assembling the agents and assigning them tasks as defined in your configuration.
 
 This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
 
 ## Understanding Your Crew
 
-The researcher Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+The engineering_agents Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
 
 ## Support
 
-For support, questions, or feedback regarding the Researcher Crew or crewAI.
+For support, questions, or feedback regarding the engineering_agents Crew or crewAI.
 
 - Visit our [documentation](https://docs.crewai.com)
 - Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
